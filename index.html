@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cognatine first designs</title>
+<meta name="claude:search" content="A design review pack for a phone app that helps older people keep a simple daily routine, and for the online store that sells a daily nutrition sachet. It shows the app screens inside phone frames, the store pages inside browser frames, the proposed wellbeing check-in questions and a list of decisions for the client. Navy, cream and gold brand styling, like a studio's first-round design presentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--navy:#0C263A;--cream:#EDE3D1;--gold:#C59D3A;--sage:#486C4B;--burg:#5B1220;--paper:#FBF7EF;
+--bg:light-dark(#F6F0E4,#0a1d2c);--ink:light-dark(#0C263A,#EDE3D1);--soft:light-dark(#4a5a66,#b9c2c8);--panel:light-dark(#fff,#10293d);--line:light-dark(#dfd3bd,#22405a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:10px}
+h3{font-size:22px}
+p{margin:0 0 12px}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--soft);max-width:64ch}
+.note{font-size:14px;color:var(--soft)}
+
+/* hero */
+.hero{background:var(--navy);color:var(--cream)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .logo{width:220px;margin-bottom:28px}
+.hero h1{color:#fff}
+.hero p{color:#d9d0bf;font-size:18px;max-width:52ch}
+.draft{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 12px;font-size:14px;margin-bottom:18px}
+.stage{display:flex;gap:18px;justify-content:center;align-items:flex-end}
+.stage .phone:nth-child(2){transform:translateY(28px)}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin:22px 0 0;padding:0;list-style:none}
+.checks li{padding-left:28px;position:relative;font-size:16px;color:#e9e1d2}
+.checks li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--gold)}
+nav.scroll{display:flex;gap:6px;background:var(--panel);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);position:sticky;top:0;z-index:5}
+nav.scroll a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;white-space:nowrap}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--cream);color:var(--navy);outline:none}
+
+/* phones */
+.phone{flex:none;width:290px;background:var(--paper);color:var(--navy);border:9px solid #071a28;border-radius:38px;box-shadow:0 18px 40px rgba(5,20,32,.28);overflow:hidden;display:flex;flex-direction:column;height:600px;font-size:16px;line-height:1.4}
+.phone .bar{height:26px;display:flex;justify-content:center;align-items:center}
+.phone .bar i{width:84px;height:6px;border-radius:9px;background:#071a28;opacity:.85}
+.phone .scr{flex:1;padding:10px 18px 0;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.phone .tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e4d8c3;background:#fff;font-size:13px;font-weight:600;text-align:center}
+.phone .tabs span{padding:10px 0 14px;color:#5d6a74}
+.phone .tabs span.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
+.hi{font-family:"DM Serif Display",Georgia,serif;font-size:30px;line-height:1.05}
+.sub{color:#56636d;font-size:15px}
+.item{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #e4d8c3;border-radius:16px;padding:10px 12px;min-height:60px}
+.item b{display:block;font-size:16px}
+.item small{display:block;color:#5d6a74;font-size:13px}
+.tick{flex:none;width:36px;height:36px;border-radius:50%;border:2.5px solid var(--navy);display:grid;place-items:center}
+.done .tick{background:var(--sage);border-color:var(--sage)}
+.done{background:#eef2ea;border-color:#cdd9c7}
+.tick svg{width:18px;height:18px}
+.heart{display:flex;gap:10px;align-items:center;background:#f6ebe9;border-radius:14px;padding:9px 12px;font-size:14px;color:var(--burg);font-weight:600}
+.heart svg{flex:none;width:20px;height:20px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px;font-weight:600;color:#5d6a74}
+.week i{display:block;margin:4px auto 0;width:22px;height:22px;border-radius:50%;border:2px solid #cdbf9f}
+.week i.y{background:var(--sage);border-color:var(--sage)}
+.week i.t{border-color:var(--navy);border-width:3px}
+.btn{display:block;text-align:center;background:var(--navy);color:#fff;border-radius:14px;padding:14px;font-weight:700;font-size:16px}
+.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.field{border:2px solid #9aa6ae;border-radius:12px;background:#fff;padding:13px 12px;font-size:16px;color:#5d6a74}
+.opt{border:2px solid #cdbf9f;border-radius:14px;background:#fff;padding:11px 14px;font-weight:600;font-size:15px}
+.opt.sel{border-color:var(--navy);background:var(--navy);color:#fff}
+.prog{height:10px;border-radius:9px;background:#e4d8c3;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--sage)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tog{flex:none;width:46px;height:28px;border-radius:99px;background:#c9bfae;position:relative}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+.tog.on{background:var(--sage)}.tog.on::after{left:21px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:110px;padding-top:8px}
+.bars div{flex:1;text-align:center;font-size:13px;color:#5d6a74}
+.bars i{display:block;background:var(--sage);border-radius:8px 8px 0 0;margin-bottom:4px}
+
+.gallery{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 4px 30px}
+.gallery figure{margin:0;scroll-snap-align:start;flex:none;width:290px}
+.gallery figcaption{margin-top:16px;font-size:15px;color:var(--soft)}
+.gallery figcaption b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+.gnav{display:flex;gap:10px;margin-top:4px}
+.gnav button{font:600 15px "Plus Jakarta Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.gnav button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* browser frames */
+.sites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:22px}
+.site{background:#fff;color:var(--navy);border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(5,20,32,.18);font-size:14px;line-height:1.45}
+.site .chrome{background:#e9e4da;padding:9px 12px;display:flex;gap:6px;align-items:center}
+.site .chrome i{width:10px;height:10px;border-radius:50%;background:#c9c0b0}
+.site .chrome span{margin-left:10px;background:#fff;border-radius:7px;padding:3px 10px;font-size:13px;color:#5d6a74;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-bottom:1px solid #eee5d6;flex-wrap:wrap}
+.snav img{height:26px}
+.snav div{display:flex;gap:14px;font-weight:600;font-size:13px;flex-wrap:wrap}
+.shero{background:var(--navy);color:var(--cream);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+.shero div{padding:22px 20px}
+.shero h3{color:#fff;font-size:26px;margin-bottom:8px}
+.shero img{height:100%;object-fit:cover;min-height:200px}
+.sbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sbtns span{background:var(--gold);color:var(--navy);font-weight:700;padding:8px 12px;border-radius:9px;font-size:13px}
+.sbtns span.o{background:transparent;color:var(--cream);border:1.5px solid var(--cream)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:16px 18px}
+.cards div{background:var(--paper);border-radius:10px;padding:10px;font-size:13px}
+.cards b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:18px}
+.sband{background:var(--cream);padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.qr{width:64px;height:64px;background:repeating-conic-gradient(var(--navy) 0 25%,#fff 0 50%) 0 0/16px 16px;border:4px solid #fff;outline:1px solid #ccc}
+.sfoot{background:var(--navy);color:#cfd6da;padding:12px 18px;font-size:13px}
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:18px}
+.pdp img{border-radius:10px}
+.pdp h3{font-size:28px}
+.buy{border:2px solid #d8ccb6;border-radius:12px;padding:10px 12px;margin-top:8px;display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.buy.sel{border-color:var(--navy);background:#f3f6f8}
+.buy b{display:block;font-size:14px}
+.fsmp{margin:0 18px 18px;border-left:4px solid var(--burg);background:#f8efed;padding:10px 12px;font-size:13px;color:var(--burg)}
+.story{padding:18px}
+.video{background:linear-gradient(135deg,#123349,var(--navy));border-radius:12px;aspect-ratio:16/8;display:grid;place-items:center;color:var(--cream);font-weight:600;margin:12px 0}
+.video span{display:flex;align-items:center;gap:10px}
+.video svg{width:44px;height:44px}
+.alist{padding:18px;display:grid;gap:10px}
+.alist div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center}
+.alist i{display:block;height:64px;border-radius:9px;background:var(--cream)}
+.alist i.g{background:#dfe7dc}.alist i.n{background:#cfd8df}
+.modalwrap{background:rgba(12,38,58,.55);padding:26px 18px;display:grid;place-items:center;min-height:260px}
+.modal{background:#fff;border-radius:16px;padding:20px;max-width:360px}
+.modal h3{font-size:24px;margin-bottom:8px}
+.modal .btn{margin-top:12px;font-size:15px;padding:11px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px}
+.chk i{width:18px;height:18px;border:2px solid var(--navy);border-radius:4px;flex:none}
+
+/* check-ins */
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 26px}
+.sched div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.sched b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:26px}
+.tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.n{font-family:"DM Serif Display",serif;font-size:20px;width:44px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;background:var(--cream);color:var(--navy);white-space:nowrap}
+.tag.g{background:#dfe7dc}
+.care{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.care div{border-top:3px solid var(--gold);padding-top:12px;font-size:15px}
+.care b{display:block;font-size:17px;margin-bottom:4px}
+
+/* principles */
+.dark{background:var(--navy);color:var(--cream)}
+.dark h2{color:#fff}.dark .lede{color:#cfd6da}
+.prin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:24px}
+.prin div{border-top:1px solid #2c4a62;padding-top:14px}
+.prin b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:40px;color:var(--gold);line-height:1}
+.prin span{display:block;font-weight:700;color:#fff;margin:6px 0 4px}
+.prin p{font-size:15px;color:#cfd6da}
+
+/* decisions */
+.dec{display:grid;gap:12px;margin-top:22px}
+.dec div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) 150px;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;align-items:start}
+.dec b{font-size:17px}
+.dec p{margin:0;font-size:15px;color:var(--soft)}
+.dec em{font-style:normal;font-weight:700;color:var(--ink)}
+.dec small{font-size:14px;font-weight:600;color:var(--sage)}
+:root[data-theme=dark] .dec small{color:#9fc0a2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dec small{color:#9fc0a2}}
+footer{background:var(--navy);color:#cfd6da;font-size:14px}
+footer img{width:44px;margin-bottom:10px}
+
+@media(max-width:900px){
+.hero .wrap{grid-template-columns:1fr}
+.stage .phone:nth-child(2){display:none}
+.sites{grid-template-columns:1fr}
+.prin,.care{grid-template-columns:1fr 1fr}
+.dec div{grid-template-columns:1fr;gap:6px}
+}
+@media(max-width:600px){
+.checks,.sched,.prin,.care{grid-template-columns:1fr}
+.cards{grid-template-columns:1fr 1fr}
+.pdp,.shero{grid-template-columns:1fr}
+table{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <img class="logo" src="img/logo-white.png" alt="St. Joseph's Nutrition">
+   <span class="draft">Stage 1 review · Draft · 12 December 2026</span>
+   <h1>Cognatine Companion and the Cognatine store: first designs</h1>
+   <p>The first look at the app and the store, in your brand, with Plus Jakarta Sans as agreed. Each screen is built around one simple job, with large text and big buttons for older users.</p>
+   <ul class="checks">
+    <li>6 app screens</li><li>5 store pages</li><li>10 check-in questions</li><li>9 decisions for you</li>
+   </ul>
+  </div>
+  <div class="stage" id="hero-stage"></div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#app">App screens</a><a href="#store">Store pages</a><a href="#checkins">Check-in questions</a><a href="#older">Designed for older users</a><a href="#decisions">Decisions for you</a>
+</nav>
+
+<section class="band" id="app">
+ <div class="wrap">
+  <h2>The app: one simple job per screen</h2>
+  <p class="lede">A member opens a link on their phone, adds it to the home screen and signs in with a code. No password and no app store. Every screen below fits on a phone without scrolling.</p>
+  <div class="gallery" id="gallery"></div>
+  <div class="gnav"><button id="prev" type="button">Previous screen</button><button id="next" type="button">Next screen</button></div>
+  <p class="note">Names, times and scores are sample content, and the screens are shown at about three-quarters of real size. The final wording comes from you during stage 3.</p>
+ </div>
+</section>
+
+<section class="band" id="store" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>The store: built to turn visitors into subscribers</h2>
+  <p class="lede">Built on the same setup as the app, with Stripe for payments. The three-monthly subscription is the default option, and customers pause, skip or cancel it from their own account. The store also guides people to the free app.</p>
+  <div class="sites">
+
+   <figure style="margin:0">
+    <div class="site">
+     <div class="chrome"><i></i><i></i><i></i><span>cognatine.com.au</span></div>
+     <div class="snav"><img src="img/logo.png" alt="St. Joseph's Nutrition"><div><span>Shop</span><span>Ingredients</span><span>Articles</span><span>The app</span><span>Cart (0)</span></div></div>
+     <div class="shero">
+      <div><h3>Supporting healthier ageing, every day</h3><p>Cognatine is a daily nutrition sachet from St. Joseph's Nutrition, with protein, creatine, omega-3 and fibre.</p><div class="sbtns"><span>Shop Cognatine</span><span class="o">Get the free app</span></div></div>
+      <img src="img/pack3.jpg" alt="Cognatine box and sachets, packaging concept">
+     </div>
+     <div class="cards"><div><b>Protein</b>Story and video</div><div><b>Creatine</b>Story and video</div><div><b>Omega-3</b>Story and video</div><div><b>Fibre</b>Story and video</div></div>
+     <div class="sband"><div><b>Subscribe every three months</b><br>Pause, skip or cancel any time from your account.</div><span class="btn" style="padding:9px 14px;font-size:13px">See plans</span></div>
+     <div class="sfoot">Gabriana Group Pty Ltd · ABN 76 696 159 127 · About · FAQ · Contact · Shipping and returns · Privacy · Terms</div>
+    </div>
+    <figcaption class="note" style="margin-top:10px"><b style="color:var(--ink)">Home page.</b> The headline uses your brand line. The final wording is yours, written for an FSMP.</figcaption>
+   </figure>
+
+   <figure style="margin:0">
+    <div class="site">
+     <div class="chrome"><i></i><i></i><i></i><span>cognatine.com.au/cognatine</span></div>
+     <div class="pdp">
+      <img src="img/pack1.jpg" alt="Cognatine carton, packaging concept">
+      <div>
+       <h3>Cognatine</h3>
+       <p style="margin:4px 0 6px">30 daily sachets</p>
+       <div class="buy sel"><div><b>Every 3 months</b>Pause, skip or cancel any time</div><b>Price to come</b></div>
+       <div class="buy"><div><b>Single pack</b>One-off order</div><b>Price to come</b></div>
+       <span class="btn" style="margin-top:10px;font-size:14px;padding:11px">Add to cart</span>
+       <p class="note" style="font-size:13px;margin-top:8px">Card payment through Stripe. Shipping within Australia.</p>
+      </div>
+     </div>
+     <div class="fsmp"><b>Food for special medical purposes.</b> Must be used under medical supervision. Your final statement from the label goes here, shown on every product page.</div>
+    </div>
+    <figcaption class="note" style="margin-top:10px"><b style="color:var(--ink)">Product page.</b> The subscription is selected by default. Prices appear once you've set them.</figcaption>
+   </figure>
+
+   <figure style="margin:0">
+    <div class="site">
+     <div class="chrome"><i></i><i></i><i></i><span>cognatine.com.au/ingredients/creatine</span></div>
+     <div class="story">
+      <p class="note" style="margin:0">Ingredient story</p>
+      <h3 style="font-size:28px">Creatine</h3>
+      <div class="video"><span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 13l14 9-14 9z" fill="currentColor"/></svg>Your ingredient video</span></div>
+      <p><b>What it is.</b> A short, plain explanation of the ingredient.</p>
+      <p><b>Why it's in Cognatine.</b> Your approved wording.</p>
+      <p style="margin:0"><b>Where the research stands.</b> Links to the sources you choose.</p>
+     </div>
+    </div>
+    <figcaption class="note" style="margin-top:10px"><b style="color:var(--ink)">Ingredient story.</b> One page for each ingredient, with video. You edit these yourself.</figcaption>
+   </figure>
+
+   <figure style="margin:0">
+    <div class="site">
+     <div class="chrome"><i></i><i></i><i></i><span>cognatine.com.au</span></div>
+     <div class="modalwrap">
+      <div class="modal">
+       <h3>Before you continue</h3>
+       <p style="margin:0">Cognatine is a food for special medical purposes and must be used under medical supervision. Your final statement goes here.</p>
+       <span class="btn">I understand</span>
+       <div class="chk"><i></i>Don't show this again on this device</div>
+      </div>
+     </div>
+    </div>
+    <figcaption class="note" style="margin-top:10px"><b style="color:var(--ink)">First-visit notice.</b> Shown to new visitors as you asked, with the option to hide it on later visits.</figcaption>
+   </figure>
+
+   <figure style="margin:0;grid-column:1/-1">
+    <div class="site">
+     <div class="chrome"><i></i><i></i><i></i><span>cognatine.com.au/articles</span></div>
+     <div class="alist">
+      <h3 style="font-size:26px">Articles</h3>
+      <div><i></i><span><b>Staying strong after 60</b><br>Sample article title</span></div>
+      <div><i class="g"></i><span><b>Building a daily routine that sticks</b><br>Sample article title</span></div>
+      <div><i class="n"></i><span><b>Getting started with Cognatine Companion</b><br>How to add the free app to your phone, with a QR code and a link</span></div>
+     </div>
+    </div>
+    <figcaption class="note" style="margin-top:10px"><b style="color:var(--ink)">Articles.</b> You add articles and videos yourself. Article titles are samples.</figcaption>
+   </figure>
+  </div>
+  <p class="note" style="margin-top:18px">The product photos are your packaging concepts. They'll be replaced with the finished label when it's ready.</p>
+ </div>
+</section>
+
+<section class="band" id="checkins">
+ <div class="wrap">
+  <h2>Check-in questions: about two minutes each</h2>
+  <p class="lede">A recognised five-question wellbeing scale (the WHO-5, free to use and widely used in research) plus five questions of your own, based on what you asked to measure: mood, sadness, physical fitness, purpose and daily life. Asking the same questions each time lets you compare members at joining with six months later.</p>
+  <div class="sched">
+   <div><span class="note">When a member joins</span><b>10 questions</b>All of the questions below</div>
+   <div><span class="note">Every month</span><b>9 questions</b>Everything except question 10</div>
+   <div><span class="note">At six months</span><b>10 questions</b>All of the questions again, for the before-and-after comparison</div>
+  </div>
+  <div class="tbl">
+   <table>
+    <thead><tr><th>#</th><th>Question</th><th>Answers</th><th>Source</th></tr></thead>
+    <tbody id="qrows"></tbody>
+   </table>
+  </div>
+  <div class="care">
+   <div><b>Scored simply</b>Questions 1 to 5 give a wellbeing score out of 100. Members see it in plain words on their progress screen.</div>
+   <div><b>Research only with a yes</b>Only members who agreed to research are in the research export, with no names or contact details.</div>
+   <div><b>A gentle safety net</b>If someone's answers are very low, the app can suggest talking to their GP and show Beyond Blue (1300 22 4636) and Lifeline (13 11 14). See decision 6.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="older">
+ <div class="wrap">
+  <h2>Designed for older users from the first screen</h2>
+  <p class="lede">These rules apply to every screen in the app and on the store, and we test each one with large text turned on.</p>
+  <div class="prin" id="prin"></div>
+ </div>
+</section>
+
+<section class="band" id="decisions">
+ <div class="wrap">
+  <h2>Nine decisions for you</h2>
+  <p class="lede">Each one has our recommendation. A short reply such as "agree with all" or "agree except 5" is enough.</p>
+  <div class="dec" id="dec"></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <img src="img/icon-white.png" alt="">
+  <p>Prepared by AWLabs for Gabriana Group Pty Ltd · Stage 1 (discovery, measures and design) · Draft for review, 12 December 2026.</p>
+ </div>
+</footer>
+
+<script>
+{
+const tickSvg='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const heartSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
+const item=(t,s,d)=>`<div class="item ${d?'done':''}"><span class="tick">${d?tickSvg:''}</span><span><b>${t}</b><small>${s}</small></span></div>`;
+const week=(arr)=>`<div class="week">${['M','T','W','T','F','S','S'].map((d,i)=>`<span>${d}<i class="${arr[i]||''}"></i></span>`).join('')}</div>`;
+const tabs=on=>`<div class="tabs">${['Today','Progress','Family','Help'].map(t=>`<span class="${t===on?'on':''}">${t}</span>`).join('')}</div>`;
+const phone=(body,on)=>`<div class="phone"><div class="bar"><i></i></div><div class="scr">${body}</div>${on?tabs(on):''}</div>`;
+
+const screens=[
+ {t:'Today',d:'The heart of the app. One tap ticks an item and one more tap undoes it. A heart from family shows at the top. The week shows days on track, and a missed day is never called a failure.',on:'Today',h:`
+  <div><div class="sub">Thursday 10 December</div><div class="hi">Good morning, Margaret</div></div>
+  <div class="heart">${heartSvg}Sarah sent you a heart</div>
+  ${item('Cognatine sachet','With breakfast · 8:00 am',1)}
+  ${item('Morning tablets','8:00 am',1)}
+  ${item('A 20-minute walk','10:00 am',0)}
+  ${item('Ten quiet minutes','3:00 pm',0)}
+  <div class="row" style="font-size:14px;font-weight:600"><span>This week</span><span style="color:#486C4B">4 days on track</span></div>
+  ${week(['y','y','','t'])}`},
+ {t:'Simple sign in',d:'No password to remember. The member types their email address and gets a six-digit code, and the app keeps them signed in on that phone.',on:'',h:`
+  <div style="margin-top:34px;display:grid;justify-items:center;gap:8px;text-align:center"><img src="img/icon.png" alt="" style="width:64px"><div class="hi" style="font-size:28px">Welcome to Cognatine Companion</div><div class="sub">Your daily routine, with family and friends cheering you on.</div></div>
+  <div style="margin-top:14px;font-weight:600">Your email address</div>
+  <div class="field">margaret@example.com</div>
+  <span class="btn">Send me a code</span>
+  <div class="sub" style="text-align:center">We’ll email you a six-digit code.<br>There’s no password to remember.</div>`},
+ {t:'Set up a routine',d:'Members choose what to track and when. The sachet, tablets, exercise and mindfulness are ready to switch on, and they can add a habit of their own.',on:'',h:`
+  <div class="sub">Step 1 of 2</div><div class="hi" style="font-size:27px">What would you like to keep track of?</div>
+  ${[['Cognatine sachet',1],['Tablets or medicines',1],['Exercise',1],['Mindfulness',1],['Call a friend',0]].map(([n,o])=>`<div class="item" style="min-height:52px"><span style="flex:1"><b>${n}</b></span><span class="tog ${o?'on':''}"></span></div>`).join('')}
+  <div class="opt" style="text-align:center;border-style:dashed">Add your own habit</div>
+  <span class="btn">Next: choose times</span>`},
+ {t:'Family and friends',d:'A supporter sees today and the week, and nothing else. They send a heart or a short note, and the member can remove them at any time.',on:'',h:`
+  <div class="sub">You’re supporting</div><div class="hi">Margaret’s day</div>
+  <div class="row" style="font-weight:600"><span>Today</span><span style="color:#486C4B">2 of 4 done</span></div>
+  <div class="prog"><i style="width:50%"></i></div>
+  ${item('Cognatine sachet','Done at 8:12 am',1)}
+  ${item('Morning tablets','Done at 8:15 am',1)}
+  ${item('A 20-minute walk','Not yet',0)}
+  ${week(['y','y','','t'])}
+  <span class="btn">Send a heart</span><span class="btn alt" style="padding:11px">Send a short note</span>`},
+ {t:'Check-in',d:'One question per screen, with big answer buttons. Members can go back or skip a question, and there is no time limit.',on:'',h:`
+  <div class="row"><span class="sub">Monthly check-in</span><span class="sub">2 of 9</span></div>
+  <div class="prog"><i style="width:22%"></i></div>
+  <div class="sub" style="margin-top:6px">Over the last two weeks…</div>
+  <div class="hi" style="font-size:27px">I have felt calm and relaxed</div>
+  ${['All of the time','Most of the time','More than half of the time','Less than half of the time','Some of the time','At no time'].map((o,i)=>`<div class="opt ${i===1?'sel':''}">${o}</div>`).join('')}
+  <div class="row sub" style="font-weight:600"><span>Back</span><span>Skip this question</span></div>`},
+ {t:'My progress',d:'How the routine and the check-ins have moved, in plain words first and a simple chart second.',on:'Progress',h:`
+  <div class="hi">Your progress</div>
+  <div class="item" style="display:block"><b>Your routine</b><small>You were on track 24 of 30 days in November.</small>
+   <div class="bars">${[['Wk 1',60],['Wk 2',85],['Wk 3',70],['Wk 4',95]].map(([l,v])=>`<div><i style="height:${v}%"></i>${l}</div>`).join('')}</div></div>
+  <div class="item" style="display:block"><b>Your wellbeing</b><small>Your score has gone up since you joined.</small>
+   <div class="row" style="margin-top:10px;font-weight:700"><span>When you joined<br><span class="hi" style="font-size:30px">56</span></span><span style="text-align:right">This month<br><span class="hi" style="font-size:30px;color:#486C4B">68</span></span></div></div>`}
+];
+const g=document.getElementById('gallery');
+g.innerHTML=screens.map(s=>`<figure>${phone(s.h,s.on)}<figcaption><b>${s.t}</b>${s.d}</figcaption></figure>`).join('');
+document.getElementById('hero-stage').innerHTML=phone(screens[0].h,'Today')+phone(screens[3].h,'');
+
+const figs=[...g.querySelectorAll('figure')];let cur=0;
+const go=d=>{cur=Math.max(0,Math.min(figs.length-1,cur+d));figs[cur].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'});};
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+g.addEventListener('scroll',()=>{const x=g.scrollLeft;cur=figs.reduce((b,f,i)=>Math.abs(f.offsetLeft-g.offsetLeft-x)<Math.abs(figs[b].offsetLeft-g.offsetLeft-x)?i:b,0);},{passive:true});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'&&g.matches(':hover,:focus-within'))go(1);if(e.key==='ArrowLeft'&&g.matches(':hover,:focus-within'))go(-1);});
+
+const freq='All of the time · Most of the time · More than half of the time · Less than half of the time · Some of the time · At no time';
+const qs=[
+ ['Over the last two weeks, I have felt cheerful and in good spirits',freq,'WHO-5'],
+ ['Over the last two weeks, I have felt calm and relaxed',freq,'WHO-5'],
+ ['Over the last two weeks, I have felt active and vigorous',freq,'WHO-5'],
+ ['Over the last two weeks, I woke up feeling fresh and rested',freq,'WHO-5'],
+ ['Over the last two weeks, my daily life has been filled with things that interest me',freq,'WHO-5'],
+ ['How physically fit and able do you feel at the moment?','Very · Quite · Somewhat · Not very · Not at all','Yours: fitness'],
+ ['Over the last two weeks, how often have you felt sad or low?',freq,'Yours: sadness'],
+ ['Most days, do you have something that gets you up with a purpose?','Most days · Some days · Rarely','Yours: purpose'],
+ ['How clear has your thinking felt lately?','Very clear · Mostly clear · Sometimes foggy · Often foggy','Yours: optional, decision 5'],
+ ['What fills your week? (tick any)','Paid work · Volunteering · Caring for someone · Clubs or groups · None of these','Yours: joining and six months only']
+];
+document.getElementById('qrows').innerHTML=qs.map((q,i)=>`<tr><td class="n">${i+1}</td><td><b>${q[0]}</b></td><td>${q[1]}</td><td><span class="tag ${q[2]==='WHO-5'?'':'g'}">${q[2]}</span></td></tr>`).join('');
+
+const prin=[
+ ['18px','Smallest text','Body text starts at 18px and grows with the phone’s own text size setting.'],
+ ['56px','Tap targets','Buttons and ticks are at least 56px tall, larger than the usual 44px.'],
+ ['7:1','Contrast','Navy on cream gives text far stronger contrast than the accessibility standard asks for.'],
+ ['1','Job per screen','Each screen asks for one thing, with one main button and plain words.'],
+ ['1 tap','To undo','Every tick can be undone with one more tap. Nothing is lost by mistake.'],
+ ['0','Time limits','No screen hurries anyone. Codes, check-ins and forms wait patiently.']
+];
+document.getElementById('prin').innerHTML=prin.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span><p>${p[2]}</p></div>`).join('');
+
+const dec=[
+ ['1. Member profile details','<em>Year of birth, gender (optional) and postcode</em>, in place of a full home address. That’s enough for research comparisons, and holds less sensitive information.','Design sign-off'],
+ ['2. Starting routine items','<em>Cognatine sachet, tablets or medicines, exercise, mindfulness</em>, plus one habit of the member’s own. Members can switch any of them off.','Design sign-off'],
+ ['3. Default reminder times','<em>8:00 am</em> for the sachet and tablets, <em>10:00 am</em> for exercise and <em>3:00 pm</em> for mindfulness. Members change them during setup.','Design sign-off'],
+ ['4. Quiet day notice','If nothing is ticked by <em>2:00 pm</em>, supporters get a gentle note. Members can change the time or turn it off.','Design sign-off'],
+ ['5. The check-in questions','<em>Approve questions 1 to 10.</em> Question 9 (clear thinking) is optional: it is self-reported, not a test, so it can’t support claims on its own.','Design sign-off'],
+ ['6. Very low wellbeing answers','<em>Show a gentle message</em> suggesting a GP, with Beyond Blue and Lifeline numbers. The app doesn’t alert anyone else.','Design sign-off'],
+ ['7. Unused accounts','<em>Delete after two years</em> without use, with an email warning a month before. On the calls you mentioned one to two years.','Before stage 6'],
+ ['8. The store’s web address','<em>cognatine.com.au</em> for the store, with the other addresses forwarding to it. The app uses cognatinecompanion.com.au.','Before stage 2'],
+ ['9. Store wording','Your <em>home page headline and FSMP statement</em>, which you’re preparing. We use the placeholder text shown above until then.','Before stage 6']
+];
+document.getElementById('dec').innerHTML=dec.map(d=>`<div><b>${d[0]}</b><p>${d[1]}</p><small>Needed by: ${d[2]}</small></div>`).join('');
+}
+</script>
+</body>
+</html>
